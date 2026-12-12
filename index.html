@@ -239,6 +239,63 @@
         <ul class="cards" id="lista-recetas"></ul>
       </section>
     </main>
+    <!-- ===== DETALLE DEL PLATO (ventana modal) ===== -->
+    <dialog class="detail" id="detalle" aria-labelledby="detalle-titulo">
+      <div class="detail__bar">
+        <h2 id="detalle-titulo">Nombre del plato</h2>
+        <button
+          class="btn"
+          type="button"
+          id="cerrar-detalle"
+          aria-label="Cerrar detalle"
+        >
+          ✕ <span class="detail__close-text">Cerrar</span>
+        </button>
+      </div>
+
+      <div class="detail__grid">
+        <img
+          class="detail__img"
+          id="detalle-img"
+          src=""
+          alt=""
+          width="400"
+          height="300"
+        />
+        <div>
+          <p class="meta" id="detalle-meta"></p>
+          <section class="block" aria-labelledby="ing-titulo">
+            <h3 id="ing-titulo">Ingredientes</h3>
+            <ul class="detail__ingredients" id="detalle-ingredientes"></ul>
+          </section>
+        </div>
+      </div>
+
+      <section class="block" aria-labelledby="prep-titulo">
+        <h3 id="prep-titulo">Preparación</h3>
+        <p id="detalle-preparacion"></p>
+        <p class="note">Instrucciones originales en inglés (TheMealDB).</p>
+      </section>
+
+      <section class="block" aria-labelledby="nutri-titulo">
+        <h3 id="nutri-titulo">Nutrición (estimación orientativa)</h3>
+        <div id="detalle-nutricion"></div>
+      </section>
+
+      <section class="block" aria-labelledby="curio-titulo">
+        <h3 id="curio-titulo">Curiosidades</h3>
+        <div id="detalle-curiosidades"></div>
+      </section>
+
+      <div class="actions">
+        <button class="btn btn--solid" type="button" id="detalle-planificar">
+          Añadir al planificador
+        </button>
+        <button class="btn" type="button" id="detalle-volver">
+          Volver a resultados
+        </button>
+      </div>
+    </dialog>
     <footer class="footer">
       <img
         class="footer__logo"
