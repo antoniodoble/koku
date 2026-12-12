@@ -238,6 +238,134 @@
         <!-- Las tarjetas de recetas se generan con JavaScript -->
         <ul class="cards" id="lista-recetas"></ul>
       </section>
+      <!-- Sección 3: planificador -->
+      <section
+        class="section"
+        id="planificador"
+        aria-labelledby="planificador-titulo"
+      >
+        <h2 id="planificador-titulo">Planificador semanal</h2>
+        <p class="lead">Organiza tu menú y tu lista de la compra.</p>
+
+        <div class="plan">
+          <!-- Formulario de captura de datos -->
+          <form class="plan__form" id="form-plan">
+            <div class="form-group">
+              <label class="label" for="plan-elemento">Elemento</label>
+              <input
+                class="field"
+                type="text"
+                id="plan-elemento"
+                name="elemento"
+                placeholder="Ej.: Arroz 1 kg"
+                required
+                minlength="2"
+                maxlength="40"
+                aria-describedby="error-elemento"
+              />
+              <p class="error" id="error-elemento" aria-live="polite"></p>
+            </div>
+
+            <div class="form-group">
+              <label class="label" for="plan-tipo">Tipo</label>
+              <select
+                class="field"
+                id="plan-tipo"
+                name="tipo"
+                required
+                aria-describedby="error-tipo"
+              >
+                <option value="" disabled selected>Selecciona un tipo</option>
+                <option value="Compra">Compra</option>
+                <option value="Menú">Menú</option>
+              </select>
+              <p class="error" id="error-tipo" aria-live="polite"></p>
+            </div>
+
+            <div class="form-group">
+              <label class="label" for="plan-dia">Día</label>
+              <select
+                class="field"
+                id="plan-dia"
+                name="dia"
+                required
+                aria-describedby="error-dia"
+              >
+                <option value="" disabled selected>Selecciona un día</option>
+                <option value="Lunes">Lunes</option>
+                <option value="Martes">Martes</option>
+                <option value="Miércoles">Miércoles</option>
+                <option value="Jueves">Jueves</option>
+                <option value="Viernes">Viernes</option>
+                <option value="Sábado">Sábado</option>
+                <option value="Domingo">Domingo</option>
+              </select>
+              <p class="error" id="error-dia" aria-live="polite"></p>
+            </div>
+
+            <div class="form-group">
+              <label class="label" for="plan-cantidad">Cantidad</label>
+              <input
+                class="field"
+                type="number"
+                id="plan-cantidad"
+                name="cantidad"
+                value="1"
+                min="1"
+                max="99"
+                step="1"
+                required
+                aria-describedby="error-cantidad"
+              />
+              <p class="error" id="error-cantidad" aria-live="polite"></p>
+            </div>
+
+            <div class="actions">
+              <button class="btn btn--solid" type="submit">
+                Añadir al plan
+              </button>
+            </div>
+          </form>
+
+          <!-- Tabla del planificador -->
+          <div class="plan__list">
+            <label class="label" for="filtro-plan">Filtrar</label>
+            <input
+              class="field"
+              type="search"
+              id="filtro-plan"
+              name="filtro"
+              placeholder="Buscar en la tabla…"
+            />
+
+            <div class="table-wrap">
+              <table class="table">
+                <caption class="visually-hidden">
+                  Elementos del planificador semanal
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Elemento</th>
+                    <th scope="col">Tipo</th>
+                    <th scope="col">Día</th>
+                    <th scope="col">Cantidad</th>
+                    <th scope="col">
+                      <span class="visually-hidden">Acciones</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="tabla-plan">
+                  <tr class="table__empty">
+                    <td colspan="5">
+                      Tu plan está vacío. Añade el primer elemento.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
     <!-- ===== DETALLE DEL PLATO (ventana modal) ===== -->
     <dialog class="detail" id="detalle" aria-labelledby="detalle-titulo">
