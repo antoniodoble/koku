@@ -201,6 +201,43 @@
           </form>
         </div>
       </section>
+      <!-- Sección 2: resultados -->
+      <section
+        class="section"
+        id="resultados"
+        aria-labelledby="resultados-titulo"
+      >
+        <div class="results__top">
+          <div>
+            <h2 id="resultados-titulo">Recetas para ti</h2>
+            <p class="meta" id="resultados-info">
+              Añade ingredientes o elige un país para empezar.
+            </p>
+          </div>
+          <div class="results__sort">
+            <label class="label" for="orden">Ordenar por</label>
+            <select class="field" id="orden" name="orden">
+              <option value="coincidencias">
+                Más ingredientes tuyos primero
+              </option>
+              <option value="az">Nombre (A–Z)</option>
+              <option value="za">Nombre (Z–A)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Mensajes de carga, error o sin resultados -->
+        <p
+          class="status"
+          id="estado"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></p>
+
+        <!-- Las tarjetas de recetas se generan con JavaScript -->
+        <ul class="cards" id="lista-recetas"></ul>
+      </section>
     </main>
     <footer class="footer">
       <img
