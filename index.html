@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Koku: encuentra recetas con lo que tienes en la nevera, explora platos por país y planifica tu menú semanal."
+    />
+    <title>Koku · Recetas con lo que tienes en casa</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+
+    <!-- Tipografías: Montserrat (títulos) e Inter (texto) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./css/styles.css" />
+    <script src="./js/main.js" defer></script>
+  </head>
+
+  <body>
+    <header class="header">
+      <a class="logo" href="#cocinar" aria-label="Koku, ir al inicio">
+        <svg viewBox="0 0 320 72" aria-hidden="true" focusable="false">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="36" cy="36" r="33" stroke-width="4" />
+            <path d="M19 25H33V48H19" stroke-width="4.5" />
+            <path d="M46 19L40 30" stroke-width="4.5" />
+            <path d="M39 30H57C57 40 51 48 40 53" stroke-width="4.5" />
+            <g transform="translate(92 0)" stroke-width="5">
+              <path d="M14 8V64 M40 26L14 46 M24 38L42 64" />
+              <circle cx="80" cy="44" r="20" />
+              <path d="M120 8V64 M146 26L120 46 M130 38L148 64" />
+              <path d="M174 24V48A16 16 0 0 0 206 48 M206 24V64" />
+            </g>
+          </g>
+        </svg>
+      </a>
+
+      <button
+        class="btn btn--icon menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="menu"
+        aria-label="Abrir menú"
+      >
+        ☰
+      </button>
+
+      <div class="menu" id="menu">
+        <nav aria-label="Navegación principal">
+          <ul class="nav">
+            <li>
+              <a class="nav__link is-active" href="#cocinar" aria-current="page"
+                >Cocinar</a
+              >
+            </li>
+            <li><a class="nav__link" href="#planificador">Planificador</a></li>
+          </ul>
+        </nav>
+
+        <div class="view-tools" role="group" aria-label="Ajustes de vista">
+          <button
+            class="btn btn--sm"
+            type="button"
+            id="font-down"
+            aria-label="Reducir tamaño de letra"
+          >
+            A−
+          </button>
+          <button
+            class="btn btn--sm"
+            type="button"
+            id="font-up"
+            aria-label="Aumentar tamaño de letra"
+          >
+            A+
+          </button>
+          <button
+            class="btn btn--sm"
+            type="button"
+            id="theme-toggle"
+            aria-pressed="false"
+          >
+            ◐ Modo oscuro
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <h1 class="visually-hidden">Koku · Recetas con lo que tienes en casa</h1>
+    </main>
+    <footer class="footer">
+      <img
+        class="footer__logo"
+        src="./assets/logo.svg"
+        alt="Logotipo de Koku"
+        width="120"
+        height="27"
+      />
+      <p>
+        Datos:
+        <a href="https://www.themealdb.com" target="_blank" rel="noopener"
+          >TheMealDB</a
+        >
+        · La Salle FP Online · 2026
+      </p>
+    </footer>
+  </body>
+</html>
