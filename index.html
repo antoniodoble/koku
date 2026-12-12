@@ -99,6 +99,108 @@
 
     <main>
       <h1 class="visually-hidden">Koku · Recetas con lo que tienes en casa</h1>
+      <!-- Sección 1: búsqueda -->
+      <section class="section" id="cocinar" aria-labelledby="cocinar-titulo">
+        <div class="split">
+          <!-- Búsqueda por ingredientes -->
+          <form
+            class="search"
+            id="form-ingredientes"
+            role="search"
+            autocomplete="off"
+          >
+            <h2 id="cocinar-titulo">¿Qué tienes en la nevera?</h2>
+            <p class="lead">
+              Añade tus ingredientes y te proponemos recetas rápidas y
+              sencillas.
+            </p>
+
+            <label class="label" for="ingrediente">Ingrediente</label>
+            <div class="search__box">
+              <input
+                class="search__input"
+                type="text"
+                id="ingrediente"
+                name="ingrediente"
+                placeholder="Ej.: pollo, arroz, tomate…"
+                minlength="2"
+                role="combobox"
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-controls="sugerencias"
+              />
+              <ul
+                class="search__list"
+                id="sugerencias"
+                role="listbox"
+                aria-label="Sugerencias de ingredientes"
+                hidden
+              ></ul>
+            </div>
+
+            <ul
+              class="chips"
+              id="chips"
+              aria-label="Ingredientes añadidos"
+            ></ul>
+
+            <div class="actions">
+              <button
+                class="btn btn--solid"
+                type="submit"
+                id="buscar-recetas"
+                disabled
+              >
+                Buscar recetas
+              </button>
+              <button class="btn" type="button" id="vaciar-lista" disabled>
+                Vaciar lista
+              </button>
+            </div>
+          </form>
+
+          <!-- Búsqueda por país -->
+          <form class="country" id="form-pais">
+            <h2>O elige un país</h2>
+            <p class="lead">Explora platos típicos.</p>
+
+            <label class="label" for="pais">País</label>
+            <select class="field" id="pais" name="pais" required>
+              <option value="" disabled selected>Selecciona un país</option>
+              <option value="American">Estados Unidos</option>
+              <option value="British">Reino Unido</option>
+              <option value="Canadian">Canadá</option>
+              <option value="Chinese">China</option>
+              <option value="Croatian">Croacia</option>
+              <option value="Dutch">Países Bajos</option>
+              <option value="Egyptian">Egipto</option>
+              <option value="French">Francia</option>
+              <option value="Greek">Grecia</option>
+              <option value="Indian">India</option>
+              <option value="Irish">Irlanda</option>
+              <option value="Italian">Italia</option>
+              <option value="Jamaican">Jamaica</option>
+              <option value="Japanese">Japón</option>
+              <option value="Kenyan">Kenia</option>
+              <option value="Malaysian">Malasia</option>
+              <option value="Mexican">México</option>
+              <option value="Moroccan">Marruecos</option>
+              <option value="Polish">Polonia</option>
+              <option value="Portuguese">Portugal</option>
+              <option value="Russian">Rusia</option>
+              <option value="Spanish">España</option>
+              <option value="Thai">Tailandia</option>
+              <option value="Tunisian">Túnez</option>
+              <option value="Turkish">Turquía</option>
+              <option value="Vietnamese">Vietnam</option>
+            </select>
+
+            <div class="actions">
+              <button class="btn" type="submit">Ver platos</button>
+            </div>
+          </form>
+        </div>
+      </section>
     </main>
     <footer class="footer">
       <img
