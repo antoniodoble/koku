@@ -1,0 +1,182 @@
+/* =========================================================
+   KOKU · Hoja de estilos
+   Orden: 1. Variables · 2. Reset · 3. Estilos generales ·
+          4. Cabecera · 5. Secciones (main) · 6. Componentes ·
+          7. Detalle del plato · 8. Pie de página
+   Diseño Mobile-First: los estilos base son para móvil y se
+   amplían con @media (min-width: …) para pantallas mayores.
+   ========================================================= */
+
+/* ---------- 1. VARIABLES ---------- */
+:root {
+  /* Paleta (modo claro) */
+  --color-fondo: #ffffff;
+  --color-superficie: #ffffff;
+  --color-superficie-2: #f2f2f2;
+  --color-texto: #111111;
+  --color-texto-sec: #4a4a4a;
+  --color-texto-aux: #767676;
+  --color-linea: #111111;
+  --color-borde-suave: #d9d9d9;
+  --color-control: #111111;
+  --color-imagen: #d9d9d9;
+  --color-primario: #111111;
+  --color-sobre-primario: #ffffff;
+  --color-velo: rgb(17 17 17 / 0.6);
+
+  /* Tipografía */
+  --fuente-titulos: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --fuente-texto: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --texto-xs: 0.75rem;
+  --texto-sm: 0.875rem;
+  --texto-base: 1rem;
+  --texto-h3: 1.125rem;
+  --texto-h2: 1.5rem;
+  --texto-h1: 2rem;
+
+  /* Espaciados (base 8px) */
+  --esp-1: 0.5rem;
+  --esp-2: 1rem;
+  --esp-3: 1.5rem;
+  --esp-4: 2rem;
+  --esp-5: 3rem;
+
+  /* Formas, sombras y movimiento */
+  --tactil: 3rem; /* 48px: tamaño táctil mínimo */
+  --borde: 0.094rem; /* 1.5px */
+  --radio-sm: 0.625rem;
+  --radio-md: 0.875rem;
+  --radio-lg: 1rem;
+  --radio-full: 999px;
+  --sombra-1: 0 0.125rem 0.5rem rgb(0 0 0 / 0.12);
+  --sombra-2: 0 0.5rem 1.5rem rgb(0 0 0 / 0.16);
+  --transicion: 0.2s ease;
+
+  /* Ancho máximo del contenido en escritorio */
+  --ancho-max: 80rem;
+  --margen-lateral: var(--esp-2);
+
+  color-scheme: light;
+}
+
+/* Modo oscuro (se activa con JavaScript) */
+:root[data-theme="dark"] {
+  --color-fondo: #111111;
+  --color-superficie: #1c1c1c;
+  --color-superficie-2: #262626;
+  --color-texto: #f2f2f2;
+  --color-texto-sec: #9a9a9a;
+  --color-texto-aux: #9a9a9a;
+  --color-linea: #4a4a4a;
+  --color-borde-suave: #4a4a4a;
+  --color-control: #f2f2f2;
+  --color-imagen: #4a4a4a;
+  --color-primario: #f2f2f2;
+  --color-sobre-primario: #111111;
+  --color-velo: rgb(0 0 0 / 0.7);
+  --sombra-1: 0 0.125rem 0.5rem rgb(0 0 0 / 0.5);
+  --sombra-2: 0 0.5rem 1.5rem rgb(0 0 0 / 0.6);
+
+  color-scheme: dark;
+}
+
+/* ---------- 2. RESET ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ---------- 3. ESTILOS GENERALES ---------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* compensa la cabecera fija al saltar a una sección */
+}
+
+body {
+  display: grid;
+  grid-template-rows: auto 1fr auto; /* cabecera · contenido · pie */
+  min-height: 100vh;
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-base);
+  line-height: 1.5;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: var(--texto-h1);
+}
+h2 {
+  font-size: var(--texto-h2);
+  margin-bottom: 0.25rem;
+}
+h3 {
+  font-size: var(--texto-h3);
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-texto);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --margen-lateral: max(var(--esp-5), calc((100% - var(--ancho-max)) / 2));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
