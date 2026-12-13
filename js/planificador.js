@@ -17,8 +17,31 @@ const DIAS = [
   "Sábado",
   "Domingo",
 ];
+const TIPOS = ["Compra", "Menú"];
 
-let plan = leer(CLAVE, []);
+/**
+ * Carga el plan guardado y descarta lo que no tenga el formato esperado
+ * (localStorage se puede modificar a mano desde el navegador).
+ */
+function cargarPlan() {
+  const guardado = leer(CLAVE, []);
+  if (!Array.isArray(guardado)) return [];
+
+  return guardado.filter(
+    (item) =>
+      item &&
+      typeof item.elemento === "string" &&
+      item.elemento.trim().length >= 2 &&
+      item.elemento.length <= 40 &&
+      TIPOS.includes(item.tipo) &&
+      DIAS.includes(item.dia) &&
+      Number.isInteger(item.cantidad) &&
+      item.cantidad >= 1 &&
+      item.cantidad <= 99,
+  );
+}
+
+let plan = cargarPlan();
 
 const formulario = document.getElementById("form-plan");
 const botonEnviar = formulario.querySelector('button[type="submit"]');

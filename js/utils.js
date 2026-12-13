@@ -28,3 +28,16 @@ export function guardar(clave, valor) {
     /* almacenamiento no disponible: la app sigue funcionando sin guardar */
   }
 }
+
+/**
+ * Devuelve la URL solo si usa https. Evita que un dato externo
+ * cuele enlaces peligrosos como "javascript:alert(1)".
+ */
+export function urlSegura(url) {
+  try {
+    const direccion = new URL(url);
+    return direccion.protocol === "https:" ? direccion.href : "";
+  } catch {
+    return "";
+  }
+}

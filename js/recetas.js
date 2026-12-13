@@ -12,6 +12,7 @@ import {
   buscarPais,
 } from "./diccionario.js";
 import { planificarPlato } from "./planificador.js";
+import { urlSegura } from "./utils.js";
 
 const POR_PAGINA = 12;
 
@@ -189,11 +190,11 @@ function prepararReceta(datos) {
   return {
     id: datos.idMeal,
     nombre: datos.strMeal,
-    imagen: datos.strMealThumb,
+    imagen: urlSegura(datos.strMealThumb),
     pais: datos.strCountry || datos.strArea,
     categoria: datos.strCategory,
     etiquetas: datos.strTags,
-    video: datos.strYoutube,
+    video: urlSegura(datos.strYoutube),
     instrucciones: datos.strInstructions ?? "",
     ingredientes,
     pasos,
@@ -381,7 +382,7 @@ function crearTarjeta(receta, coincidencias) {
 
   const imagen = document.createElement("img");
   imagen.className = "card__img";
-  imagen.src = `${receta.imagen}/medium`;
+  if (receta.imagen) imagen.src = `${receta.imagen}/medium`;
   imagen.alt = `Foto de ${receta.nombre}`;
   imagen.width = 400;
   imagen.height = 300;
@@ -529,7 +530,7 @@ function abrirDetalle(receta) {
 
   const imagen = document.getElementById("detalle-img");
   imagen.src = receta.imagen;
-  imagen.alt = `Foto de ${receta.nombre}`;
+  imagen.alt = receta.imagen ? `Foto de ${receta.nombre}` : "";
 
   document.getElementById("detalle-meta").textContent = [
     receta.pais && receta.pais !== "Unknown" ? traducirPais(receta.pais) : null,
