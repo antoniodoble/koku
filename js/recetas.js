@@ -1,7 +1,7 @@
 /* =========================================================
    recetas.js · Resultados y detalle del plato
    - Consulta asíncrona a TheMealDB con estados de carga y error
-   - Tarjetas de resultados y ordenación
+   - Tarjetas de resultados, ordenación y "Ver más recetas"
    - Ventana de detalle con nutrición estimada y acordeón
    ========================================================= */
 import { filtrarPorIngrediente, filtrarPorPais, obtenerReceta } from "./api.js";
@@ -9,21 +9,35 @@ import {
   traducirIngrediente,
   traducirPais,
   traducirCategoria,
+  buscarPais,
 } from "./diccionario.js";
 import { planificarPlato } from "./planificador.js";
 
-const MAX_RESULTADOS = 12;
+const POR_PAGINA = 12;
 
-let recetas = []; // recetas que se muestran
+let candidatas = []; // todas las recetas encontradas: { idMeal, strMeal, coincidencias }
+let mostradas = 0; // cuántas se ven en pantalla
 let modo = null; // "ingredientes" o "pais"
+let paisActual = "";
+const detalles = new Map(); // recetas ya descargadas (id → receta preparada)
 
 const seccion = document.getElementById("resultados");
 const info = document.getElementById("resultados-info");
 const orden = document.getElementById("orden");
 const estado = document.getElementById("estado");
 const lista = document.getElementById("lista-recetas");
-
 const dialogo = document.getElementById("detalle");
+
+// Botón "Ver más recetas", creado con JavaScript debajo de las tarjetas
+const contenedorMas = document.createElement("div");
+contenedorMas.className = "results__more";
+contenedorMas.hidden = true;
+const botonMas = document.createElement("button");
+botonMas.type = "button";
+botonMas.className = "btn";
+botonMas.textContent = "Ver más recetas";
+contenedorMas.append(botonMas);
+lista.after(contenedorMas);
 
 /* ---------- Estados de la interfaz ---------- */
 function mostrarEstado(tipo, texto) {
@@ -37,20 +51,23 @@ function ocultarEstado() {
   estado.textContent = "";
 }
 
-function prepararBusqueda(texto) {
-  recetas = [];
-  lista.replaceChildren();
-  info.textContent = texto;
-  mostrarEstado("loading", "Cargando recetas…");
-  seccion.scrollIntoView({ behavior: "smooth" });
-}
-
 function mostrarError(error) {
-  info.textContent = "No se han podido cargar las recetas.";
   mostrarEstado(
     "error",
     `${error.message} Comprueba tu conexión e inténtalo de nuevo.`,
   );
+}
+
+function actualizarInfo() {
+  const total = candidatas.length;
+  const descripcion =
+    modo === "ingredientes"
+      ? `${total === 1 ? "receta" : "recetas"} con tus ingredientes`
+      : `${total === 1 ? "plato típico" : "platos típicos"} de ${paisActual}`;
+  info.textContent =
+    mostradas < total
+      ? `Mostrando ${mostradas} de ${total} ${descripcion}`
+      : `${total} ${descripcion}`;
 }
 
 /* ---------- Estimaciones (la API no da tiempo, dificultad ni nutrición) ---------- */
@@ -156,7 +173,7 @@ function estimarNutricion(ingredientes) {
 }
 
 /** Convierte una receta de la API en un objeto más cómodo de usar. */
-function prepararReceta(datos, coincidencias = 0) {
+function prepararReceta(datos) {
   const ingredientes = [];
   for (let i = 1; i <= 20; i++) {
     const nombre = datos[`strIngredient${i}`]?.trim();
@@ -173,7 +190,7 @@ function prepararReceta(datos, coincidencias = 0) {
     id: datos.idMeal,
     nombre: datos.strMeal,
     imagen: datos.strMealThumb,
-    pais: datos.strArea,
+    pais: datos.strCountry || datos.strArea,
     categoria: datos.strCategory,
     etiquetas: datos.strTags,
     video: datos.strYoutube,
@@ -182,35 +199,71 @@ function prepararReceta(datos, coincidencias = 0) {
     pasos,
     tiempo: estimarTiempo(ingredientes.length, pasos),
     dificultad: estimarDificultad(ingredientes.length, pasos),
-    coincidencias,
   };
 }
 
-/* ---------- Búsquedas ---------- */
+/* ---------- Carga y pintado por páginas ---------- */
 
-/** Pide el detalle de las primeras recetas y las pinta. */
-async function cargarRecetas(candidatas, textoVacio) {
+/** Descarga el detalle de las recetas que aún no están en memoria. */
+async function descargarDetalles(seleccion) {
+  const pendientes = seleccion.filter((receta) => !detalles.has(receta.idMeal));
+  const respuestas = await Promise.all(
+    pendientes.map((receta) => obtenerReceta(receta.idMeal)),
+  );
+  respuestas.forEach((datos) => {
+    if (datos) detalles.set(datos.idMeal, prepararReceta(datos));
+  });
+}
+
+function ordenarCandidatas() {
+  const criterios = {
+    coincidencias: (a, b) =>
+      b.coincidencias - a.coincidencias || a.strMeal.localeCompare(b.strMeal),
+    az: (a, b) => a.strMeal.localeCompare(b.strMeal),
+    za: (a, b) => b.strMeal.localeCompare(a.strMeal),
+  };
+  candidatas.sort(criterios[orden.value]);
+}
+
+function pintarRecetas() {
+  const visibles = candidatas.slice(0, mostradas);
+  lista.replaceChildren(
+    ...visibles
+      .filter((candidata) => detalles.has(candidata.idMeal))
+      .map((candidata) =>
+        crearTarjeta(detalles.get(candidata.idMeal), candidata.coincidencias),
+      ),
+  );
+  contenedorMas.hidden = mostradas >= candidatas.length;
+  actualizarInfo();
+}
+
+/** Primera página de resultados de una búsqueda nueva. */
+async function mostrarResultados(textoVacio) {
+  mostradas = 0;
   if (candidatas.length === 0) {
     info.textContent = "No hemos encontrado recetas.";
     mostrarEstado("empty", textoVacio);
     return;
   }
-
-  const seleccion = candidatas.slice(0, MAX_RESULTADOS);
-  const detalles = await Promise.all(
-    seleccion.map((receta) => obtenerReceta(receta.idMeal)),
-  );
-
-  recetas = detalles
-    .map((datos, i) =>
-      datos ? prepararReceta(datos, seleccion[i].coincidencias) : null,
-    )
-    .filter(Boolean);
-
+  ordenarCandidatas();
+  await descargarDetalles(candidatas.slice(0, POR_PAGINA));
+  mostradas = Math.min(POR_PAGINA, candidatas.length);
   ocultarEstado();
   pintarRecetas();
 }
 
+function prepararBusqueda(texto) {
+  candidatas = [];
+  mostradas = 0;
+  lista.replaceChildren();
+  contenedorMas.hidden = true;
+  info.textContent = texto;
+  mostrarEstado("loading", "Cargando recetas…");
+  seccion.scrollIntoView({ behavior: "smooth" });
+}
+
+/* ---------- Búsquedas ---------- */
 export async function buscarPorIngredientes(ingredientes) {
   modo = "ingredientes";
   orden.options[0].disabled = false;
@@ -218,11 +271,15 @@ export async function buscarPorIngredientes(ingredientes) {
   prepararBusqueda("Buscando recetas con tus ingredientes…");
 
   try {
-    // Una petición por cada variante de cada ingrediente, todas a la vez
+    // Una petición por cada variante de cada ingrediente, todas a la vez.
+    // Se omiten los nombres con comas porque la API los interpreta como varios ingredientes.
     const porIngrediente = await Promise.all(
       ingredientes.map(async (ingrediente) => {
+        const variantes = ingrediente.en.filter(
+          (nombre) => !nombre.includes(","),
+        );
         const resultados = await Promise.all(
-          ingrediente.en.map(filtrarPorIngrediente),
+          variantes.map(filtrarPorIngrediente),
         );
         // Un mismo plato puede aparecer en varias variantes: se cuenta una vez
         return new Map(
@@ -236,71 +293,89 @@ export async function buscarPorIngredientes(ingredientes) {
     porIngrediente.forEach((recetasIngrediente) => {
       recetasIngrediente.forEach((receta, id) => {
         const previas = conteo.get(id)?.coincidencias ?? 0;
-        conteo.set(id, { ...receta, coincidencias: previas + 1 });
+        conteo.set(id, {
+          idMeal: id,
+          strMeal: receta.strMeal,
+          coincidencias: previas + 1,
+        });
       });
     });
 
-    const candidatas = [...conteo.values()].sort(
-      (a, b) =>
-        b.coincidencias - a.coincidencias || a.strMeal.localeCompare(b.strMeal),
-    );
-
-    const total = candidatas.length;
-    await cargarRecetas(
-      candidatas,
-      "Sin resultados: prueba con otros ingredientes.",
-    );
-    if (total) {
-      info.textContent =
-        total > MAX_RESULTADOS
-          ? `${total} recetas con tus ingredientes · se muestran las ${MAX_RESULTADOS} con más coincidencias`
-          : `${total} ${total === 1 ? "receta" : "recetas"} con tus ingredientes`;
-    }
+    candidatas = [...conteo.values()];
+    await mostrarResultados("Sin resultados: prueba con otros ingredientes.");
   } catch (error) {
+    info.textContent = "No se han podido cargar las recetas.";
     mostrarError(error);
   }
 }
 
-export async function buscarPorPais(area) {
+export async function buscarPorPais(pais) {
   modo = "pais";
   // Ordenar por coincidencias no tiene sentido al buscar por país
   orden.options[0].disabled = true;
   orden.value = "az";
-  const pais = traducirPais(area);
-  prepararBusqueda(`Buscando platos típicos de ${pais}…`);
+  const datosPais = buscarPais(pais);
+  paisActual = datosPais?.es ?? pais;
+  prepararBusqueda(`Buscando platos típicos de ${paisActual}…`);
 
   try {
-    const candidatas = (await filtrarPorPais(area)).sort((a, b) =>
-      a.strMeal.localeCompare(b.strMeal),
-    );
-    const total = candidatas.length;
-    await cargarRecetas(
-      candidatas,
-      `No hay platos de ${pais} en la base de datos.`,
-    );
-    if (total) {
-      info.textContent =
-        total > MAX_RESULTADOS
-          ? `${total} platos típicos de ${pais} · se muestran ${MAX_RESULTADOS}`
-          : `${total} platos típicos de ${pais}`;
+    // La API busca por país ("India"); si no hay nada, se prueba con el gentilicio ("Indian")
+    let recetas = await filtrarPorPais(pais);
+    if (recetas.length === 0 && datosPais && datosPais.gentilicio !== pais) {
+      recetas = await filtrarPorPais(datosPais.gentilicio);
     }
+
+    candidatas = recetas.map(({ idMeal, strMeal }) => ({
+      idMeal,
+      strMeal,
+      coincidencias: 0,
+    }));
+    await mostrarResultados(
+      `Todavía no hay platos de ${paisActual} en la base de datos.`,
+    );
+  } catch (error) {
+    info.textContent = "No se han podido cargar los platos.";
+    mostrarError(error);
+  }
+}
+
+/** Carga la siguiente página de recetas. */
+async function verMas() {
+  const primeraNueva = mostradas;
+  botonMas.disabled = true;
+  botonMas.textContent = "Cargando…";
+
+  try {
+    await descargarDetalles(
+      candidatas.slice(mostradas, mostradas + POR_PAGINA),
+    );
+    mostradas = Math.min(mostradas + POR_PAGINA, candidatas.length);
+    ocultarEstado();
+    pintarRecetas();
+    // Lleva el foco a la primera receta nueva (útil con teclado)
+    lista.children[primeraNueva]?.querySelector(".card__btn")?.focus();
+  } catch (error) {
+    mostrarError(error);
+  } finally {
+    botonMas.disabled = false;
+    botonMas.textContent = "Ver más recetas";
+  }
+}
+
+/** Al cambiar el orden se reordena todo y se recargan las que estaban visibles. */
+async function cambiarOrden() {
+  if (candidatas.length === 0) return;
+  ordenarCandidatas();
+  try {
+    await descargarDetalles(candidatas.slice(0, mostradas));
+    pintarRecetas();
   } catch (error) {
     mostrarError(error);
   }
 }
 
-/* ---------- Resultados ---------- */
-function ordenarRecetas() {
-  const criterios = {
-    coincidencias: (a, b) =>
-      b.coincidencias - a.coincidencias || a.nombre.localeCompare(b.nombre),
-    az: (a, b) => a.nombre.localeCompare(b.nombre),
-    za: (a, b) => b.nombre.localeCompare(a.nombre),
-  };
-  return [...recetas].sort(criterios[orden.value]);
-}
-
-function crearTarjeta(receta) {
+/* ---------- Tarjetas ---------- */
+function crearTarjeta(receta, coincidencias) {
   const tarjeta = document.createElement("li");
   tarjeta.className = "card";
 
@@ -325,7 +400,7 @@ function crearTarjeta(receta) {
   meta.className = "meta";
   const primerDato =
     modo === "ingredientes"
-      ? `${receta.coincidencias} de tus ingredientes`
+      ? `${coincidencias} de tus ingredientes`
       : traducirCategoria(receta.categoria);
   meta.textContent = `${primerDato} · ~${receta.tiempo} min (est.)`;
 
@@ -335,10 +410,6 @@ function crearTarjeta(receta) {
 
   tarjeta.append(imagen, titulo, meta, etiqueta);
   return tarjeta;
-}
-
-function pintarRecetas() {
-  lista.replaceChildren(...ordenarRecetas().map(crearTarjeta));
 }
 
 /* ---------- Detalle del plato ---------- */
@@ -492,7 +563,8 @@ function abrirDetalle(receta) {
 
 /* ---------- Arranque ---------- */
 export function iniciarRecetas() {
-  orden.addEventListener("change", pintarRecetas);
+  orden.addEventListener("change", cambiarOrden);
+  botonMas.addEventListener("click", verMas);
 
   // La ventana se cierra con los botones, con Esc (nativo de <dialog>) o al pulsar fuera
   document
