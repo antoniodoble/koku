@@ -4,7 +4,7 @@
    - Navegación con teclado (↑ ↓ Enter Esc)
    - Lista de ingredientes en chips que se pueden quitar
    ========================================================= */
-import { buscarIngredientes } from "./diccionario.js";
+import { buscarIngredientes, PAISES } from "./diccionario.js";
 import { normalizar } from "./utils.js";
 
 export function iniciarBuscador({ alBuscarIngredientes, alBuscarPais }) {
@@ -38,14 +38,19 @@ export function iniciarBuscador({ alBuscarIngredientes, alBuscarPais }) {
     opcion.setAttribute("role", "option");
 
     // Resalta con <mark> la parte que coincide con lo escrito
+    // (si solo coincide el nombre en inglés, se muestra sin resaltar)
     const inicio = normalizar(item.es).indexOf(consulta);
-    const resaltado = document.createElement("mark");
-    resaltado.textContent = item.es.slice(inicio, inicio + consulta.length);
-    opcion.append(
-      item.es.slice(0, inicio),
-      resaltado,
-      item.es.slice(inicio + consulta.length),
-    );
+    if (inicio >= 0) {
+      const resaltado = document.createElement("mark");
+      resaltado.textContent = item.es.slice(inicio, inicio + consulta.length);
+      opcion.append(
+        item.es.slice(0, inicio),
+        resaltado,
+        item.es.slice(inicio + consulta.length),
+      );
+    } else {
+      opcion.textContent = item.es;
+    }
 
     // mousedown (y no click) para que el campo no pierda el foco antes de añadir
     opcion.addEventListener("mousedown", (evento) => {
@@ -121,6 +126,12 @@ export function iniciarBuscador({ alBuscarIngredientes, alBuscarPais }) {
     campo.focus();
   }
 
+  /* ---------- Países ---------- */
+  function rellenarPaises() {
+    const opciones = PAISES.map(({ pais, es }) => new Option(es, pais));
+    selectPais.append(...opciones);
+  }
+
   /* ---------- Eventos ---------- */
   campo.addEventListener("input", () => {
     campo.setCustomValidity("");
@@ -176,5 +187,6 @@ export function iniciarBuscador({ alBuscarIngredientes, alBuscarPais }) {
     alBuscarPais(selectPais.value);
   });
 
+  rellenarPaises();
   pintarChips();
 }
