@@ -26,11 +26,12 @@ Está desarrollada con **HTML5, CSS3 y JavaScript Vanilla**, sin librerías ni f
 4. [Funcionamiento](#funcionamiento)
 5. [Requisitos técnicos](#requisitos-técnicos)
 6. [Estructura del proyecto](#estructura-del-proyecto)
-7. [Seguridad](#seguridad)
-8. [Ejecutar en local](#ejecutar-en-local)
-9. [Declaración Transparente de IA](#declaración-transparente-de-ia)
-10. [Licencia](#licencia)
-11. [Créditos](#créditos)
+7. [Validación W3C](#validación-w3c)
+8. [Seguridad](#seguridad)
+9. [Ejecutar en local](#ejecutar-en-local)
+10. [Declaración Transparente de IA](#declaración-transparente-de-ia)
+11. [Licencia](#licencia)
+12. [Créditos](#créditos)
  
 ---
  
@@ -164,7 +165,7 @@ El botón «Modo oscuro» cambia toda la interfaz y recuerda la preferencia. Los
 - Unidades relativas (`rem`, `%`, `vh`).
 - Zonas táctiles de 48 × 48 px como mínimo y márgenes de 16 px con los bordes de la pantalla.
 - Feedback visual en enlaces, botones, tarjetas, chips y filas de la tabla.
-- Estados de foco y validación visibles (`:focus-visible`, `:user-invalid`) y acciones no permitidas deshabilitadas.
+- Estados de foco y validación visibles (`:focus-visible`, `[aria-invalid]`) y acciones no permitidas deshabilitadas.
 - Indicador de sección activa en la navegación.
  
 ### JavaScript (Tarea 4)
@@ -209,13 +210,27 @@ Repositorio conectado a Vercel con despliegue automático en cada `push` a `main
     ├── boceto-desktop.jpg
     └── capturas/
 ```
- 
 ---
  
+## Validación W3C
+
+| Validador                                                                                                                                         | Resultado                            |
+| ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| [HTML (Nu Html Checker)](https://validator.w3.org/nu/?doc=https%3A%2F%2Fkoku-six.vercel.app%2F)                                                   | 0 errores, 0 advertencias            |
+| [CSS (W3C CSS Validator)](https://jigsaw.w3.org/css-validator/validator?uri=https%3A%2F%2Fkoku-six.vercel.app%2Fcss%2Fstyles.css&profile=css3svg) | 0 errores · CSS nivel 3 + SVG válido |
+
+Las advertencias del validador CSS se deben a que no puede comprobar las variables CSS de forma estática.
+
+![Validación HTML](./assets/capturas/08_validacion_html.png)
+
+![Validación CSS](./assets/capturas/09_validacion_css.png)
+
+---
+
 ## Seguridad
- 
+
 Aunque es una aplicación sin servidor propio ni base de datos (por lo que no le afecta la inyección SQL), se han aplicado estas medidas:
- 
+
 - **Protección frente a XSS:** todo el contenido de la API o del usuario se inserta con `textContent` y `createElement`, nunca con `innerHTML`.
 - **Validación de URLs externas:** los enlaces e imágenes que llegan de la API solo se usan si son `https`, lo que bloquea enlaces del tipo `javascript:`.
 - **Datos guardados:** el plan almacenado en `localStorage` se valida al cargarse y se descartan los elementos con formato incorrecto.
@@ -225,34 +240,34 @@ Aunque es una aplicación sin servidor propio ni base de datos (por lo que no le
   - `Content-Security-Policy`: solo permite scripts propios y conexiones a TheMealDB y Google Fonts.
   - `X-Frame-Options: DENY` y `frame-ancestors 'none'`: impiden que la web se incruste en otras páginas.
   - `X-Content-Type-Options`, `Referrer-Policy` y `Permissions-Policy`.
- 
+
 **Resultado del análisis:** nota **A+** en [securityheaders.com](https://securityheaders.com/?q=https%3A%2F%2Fkoku-six.vercel.app&followRedirects=on) (diciembre de 2026).
- 
+
 ---
- 
+
 ## Ejecutar en local
- 
+
 Los scripts son módulos ES, así que la web debe abrirse desde un servidor local, no con doble clic:
- 
+
 1. Clona el repositorio: `git clone https://github.com/antoniodoble/koku.git`
 2. Ábrelo en VS Code y, con la extensión **Live Server**, elige **Open with Live Server** sobre `index.html`.
- 
+
 ---
- 
+
 ## Declaración Transparente de IA
- 
+
 Durante el proyecto he utilizado **Claude (Anthropic)** como asistente de forma continuada. Lo declaro con detalle:
- 
-| Fase | Uso de la IA |
-| --- | --- |
-| Planificación | Revisión del enunciado para confirmar los requisitos |
-| Diseño | Ajustes de accesibilidad en mis bocetos (contraste WCAG y tamaño táctil de 48 px) |
-| Git y GitHub | Apoyo puntual en el flujo de ramas y en la resolución de incidencias |
-| Código | Generación del HTML, CSS y JavaScript a partir de mis bocetos e indicaciones. Yo lo integré por partes en commits progresivos, utilizando diferentes ramas para cada feat, lo probé en escritorio y móvil, detecté errores (búsqueda por país, límite de resultados, ingredientes no encontrados) y decidí las mejoras |
-| Traducciones | Traducción al español de los 992 ingredientes y 195 países de la API |
-| Seguridad | Auditoría del código y configuración de cabeceras HTTP, a petición mía antes del despliegue |
-| Documentación | Redacción del README a partir de mis capturas y revisión de que cubre todos los puntos del enunciado |
- 
+
+| Fase          | Uso de la IA                                                                                                                                                                                                                                                                                                           |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Planificación | Revisión del enunciado para confirmar los requisitos                                                                                                                                                                                                                                                                   |
+| Diseño        | Ajustes de accesibilidad en mis bocetos (contraste WCAG y tamaño táctil de 48 px)                                                                                                                                                                                                                                      |
+| Git y GitHub  | Apoyo puntual en el flujo de ramas y en la resolución de incidencias                                                                                                                                                                                                                                                   |
+| Código        | Generación del HTML, CSS y JavaScript a partir de mis bocetos e indicaciones. Yo lo integré por partes en commits progresivos, utilizando diferentes ramas para cada feat, lo probé en escritorio y móvil, detecté errores (búsqueda por país, límite de resultados, ingredientes no encontrados) y decidí las mejoras |
+| Traducciones  | Traducción al español de los 992 ingredientes y 195 países de la API                                                                                                                                                                                                                                                   |
+| Seguridad     | Auditoría del código y configuración de cabeceras HTTP, a petición mía antes del despliegue                                                                                                                                                                                                                            |
+| Documentación | Redacción del README a partir de mis capturas y revisión de que cubre todos los puntos del enunciado                                                                                                                                                                                                                   |
+
 **Mi trabajo:** la idea y la temática del proyecto, el diseño inicial de los bocetos y la identidad visual, las decisiones sobre funcionalidades y diseño, la configuración del entorno (VS Code, Git, GitHub y Vercel), la integración del código paso a paso, las pruebas en escritorio y móvil, la detección de errores y la verificación final.
 
 ---
