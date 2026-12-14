@@ -44,7 +44,7 @@ Está desarrollada con **HTML5, CSS3 y JavaScript Vanilla**, sin librerías ni f
 | Nombre del sitio | Koku (コク, «sabor profundo») |
 | Logo | [`./assets/logo.svg`](./assets/logo.svg) · favicon: [`./assets/favicon.svg`](./assets/favicon.svg) |
 | Paleta de colores | Escala de grises: Negro `#111111`, Gris oscuro `#4A4A4A`, Gris medio `#767676`, Gris claro `#D9D9D9`, Gris fondo `#F2F2F2`, Blanco `#FFFFFF` |
-| API externa | TheMealDB · `https://www.themealdb.com/api/json/v1/1/` |
+| API externa | TheMealDB · [documentación](https://www.themealdb.com/api.php) · URL base `https://www.themealdb.com/api/json/v1/1/` · [ejemplo de endpoint](https://www.themealdb.com/api/json/v1/1/filter.php?i=Eggs) |
 | Tipografía principal | Montserrat (H1 2rem / 32px, H2 1.5rem / 24px, H3 1.125rem / 18px) |
 | Tipografía secundaria | Inter (párrafos 1rem / 16px) |
 | Repositorio GitHub | https://github.com/antoniodoble/koku |
