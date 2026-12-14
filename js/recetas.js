@@ -341,7 +341,7 @@ export async function buscarPorPais(pais) {
 }
 
 /** Carga la siguiente página de recetas. */
-async function verMas() {
+async function verMas(evento) {
   const primeraNueva = mostradas;
   botonMas.disabled = true;
   botonMas.textContent = "Cargando…";
@@ -353,8 +353,11 @@ async function verMas() {
     mostradas = Math.min(mostradas + POR_PAGINA, candidatas.length);
     ocultarEstado();
     pintarRecetas();
-    // Lleva el foco a la primera receta nueva (útil con teclado)
-    lista.children[primeraNueva]?.querySelector(".card__btn")?.focus();
+    // Con teclado (detail === 0) lleva el foco a la primera receta nueva;
+    // con ratón no, para que no parezca que se ha pulsado una tarjeta
+    if (evento.detail === 0) {
+      lista.children[primeraNueva]?.querySelector(".card__btn")?.focus();
+    }
   } catch (error) {
     mostrarError(error);
   } finally {
