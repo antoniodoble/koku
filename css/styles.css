@@ -531,7 +531,7 @@ select.field option {
 }
 
 /* Validación: solo se marca después de que el usuario interactúe */
-.field:user-invalid {
+.field[aria-invalid="true"] {
   border-bottom-style: dashed;
   border-bottom-width: 2px;
 }
