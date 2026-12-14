@@ -227,11 +227,15 @@ Las advertencias del validador CSS se deben a que no puede comprobar las variabl
 
 ### Compatibilidad entre navegadores
 
-La aplicación se ha probado en los tres navegadores principales, con el mismo comportamiento y aspecto en todos.
+La aplicación se ha probado en cuatro navegadores, con el mismo aspecto y comportamiento en todos. Las capturas muestran la vista principal en escritorio.
 
-| Chrome                                     | Safari                                     | Firefox                                      |
-| ------------------------------------------ | ------------------------------------------ | -------------------------------------------- |
-| ![Chrome](./assets/capturas/10_chrome.png) | ![Safari](./assets/capturas/11_safari.png) | ![Firefox](./assets/capturas/12_firefox.png) |
+| Chrome                                     | Safari                                     |
+| ------------------------------------------ | ------------------------------------------ |
+| ![Chrome](./assets/capturas/10_chrome.png) | ![Safari](./assets/capturas/11_safari.png) |
+
+| Firefox                                      | Brave                                    |
+| -------------------------------------------- | ---------------------------------------- |
+| ![Firefox](./assets/capturas/12_firefox.png) | ![Brave](./assets/capturas/13_brave.png) |
 
 ---
 
