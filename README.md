@@ -29,7 +29,8 @@ Está desarrollada con **HTML5, CSS3 y JavaScript Vanilla**, sin librerías ni f
 7. [Seguridad](#seguridad)
 8. [Ejecutar en local](#ejecutar-en-local)
 9. [Declaración Transparente de IA](#declaración-transparente-de-ia)
-10. [Créditos](#créditos)
+10. [Licencia](#licencia)
+11. [Créditos](#créditos)
  
 ---
  
@@ -187,6 +188,7 @@ Repositorio conectado a Vercel con despliegue automático en cada `push` a `main
 /
 ├── index.html
 ├── README.md
+├── LICENSE                  -- Licencia MIT
 ├── vercel.json              -- Cabeceras de seguridad para el despliegue
 ├── css/
 │   └── styles.css
@@ -252,10 +254,18 @@ Durante el proyecto he utilizado **Claude (Anthropic)** como asistente de forma 
 | Documentación | Redacción del README a partir de mis capturas y revisión de que cubre todos los puntos del enunciado |
  
 **Mi trabajo:** la idea y la temática del proyecto, el diseño inicial de los bocetos y la identidad visual, las decisiones sobre funcionalidades y diseño, la configuración del entorno (VS Code, Git, GitHub y Vercel), la integración del código paso a paso, las pruebas en escritorio y móvil, la detección de errores y la verificación final.
- 
+
 ---
- 
+
+## Licencia
+
+- **Código:** [MIT](./LICENSE) © 2026 José Antonio Doble Rodríguez
+- **Logo, bocetos y documentación:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es)
+- **Datos de recetas:** propiedad de [TheMealDB](https://www.themealdb.com), sujetos a sus condiciones de uso
+
+---
+
 ## Créditos
- 
+
 - Datos de recetas: [TheMealDB](https://www.themealdb.com)
 - Tipografías: [Montserrat](https://fonts.google.com/specimen/Montserrat) e [Inter](https://fonts.google.com/specimen/Inter) (Google Fonts)
