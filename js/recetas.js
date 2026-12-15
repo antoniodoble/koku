@@ -531,9 +531,14 @@ function abrirDetalle(receta) {
 
   document.getElementById("detalle-titulo").textContent = receta.nombre;
 
-  const imagen = document.getElementById("detalle-img");
-  imagen.src = receta.imagen;
+  // Se sustituye la imagen por una nueva (sin src) para que, mientras carga la foto,
+  // se vea el fondo gris y no la del plato anterior ni el favicon provisional
+  const imagenAnterior = document.getElementById("detalle-img");
+  const imagen = imagenAnterior.cloneNode(false);
+  imagen.removeAttribute("src");
   imagen.alt = receta.imagen ? `Foto de ${receta.nombre}` : "";
+  imagenAnterior.replaceWith(imagen);
+  if (receta.imagen) imagen.src = receta.imagen;
 
   document.getElementById("detalle-meta").textContent = [
     receta.pais && receta.pais !== "Unknown" ? traducirPais(receta.pais) : null,
