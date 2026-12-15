@@ -136,7 +136,7 @@ Al hacer clic en una tarjeta se abre una ventana con la foto, los ingredientes t
  
 ### Planificador semanal
  
-Formulario con validación en tiempo real: cada campo muestra su error al salir de él y el botón «Añadir al plan» solo se activa cuando todo es válido. La tabla se ordena por día, se puede filtrar en directo y se guarda en el navegador.
+El campo Elemento sugiere ingredientes mientras escribes, aunque admite cualquier texto. Formulario con validación en tiempo real: cada campo muestra su error al salir de él y el botón «Añadir al plan» solo se activa cuando todo es válido. La tabla se ordena por día, se puede filtrar en directo y se guarda en el navegador.
  
 ![Planificador con validación](./assets/capturas/06_planificador.png)
  
@@ -198,6 +198,7 @@ Repositorio conectado a Vercel con despliegue automático en cada `push` a `main
 │   ├── main.js              -- Punto de entrada: arranca los módulos
 │   ├── ui.js                -- Menú, sección activa, tamaño de letra y modo oscuro
 │   ├── buscador.js          -- Autocompletado, chips y selector de país
+│   ├── autocompletado.js    -- Componente de autocompletado reutilizable
 │   ├── recetas.js           -- Resultados, paginación y ventana de detalle
 │   ├── planificador.js      -- Formulario validado, tabla y filtro
 │   ├── api.js               -- Peticiones a TheMealDB

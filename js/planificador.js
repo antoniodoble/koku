@@ -6,6 +6,8 @@
    - Guardado en localStorage
    ========================================================= */
 import { normalizar, leer, guardar } from "./utils.js";
+import { buscarIngredientes } from "./diccionario.js";
+import { crearAutocompletado } from "./autocompletado.js";
 
 const CLAVE = "koku-plan";
 const DIAS = [
@@ -218,6 +220,22 @@ export function iniciarPlanificador() {
     limpiarErrores();
     actualizarBoton();
     campoElemento.focus();
+  });
+
+  // Sugiere ingredientes, pero se puede escribir cualquier cosa ("Arroz 1 kg", un plato…)
+  crearAutocompletado({
+    campo: campoElemento,
+    lista: document.getElementById("sugerencias-plan"),
+    obtenerSugerencias: (texto) => buscarIngredientes(texto),
+    autoseleccionar: false,
+    alElegir: (item) => {
+      campoElemento.value = item.es;
+      // Un ingrediente suele ir a la lista de la compra
+      if (!campoTipo.value) campoTipo.value = "Compra";
+      campoElemento.dataset.tocado = "true";
+      [campoElemento, campoTipo].forEach(validarCampo);
+      actualizarBoton();
+    },
   });
 
   filtro.addEventListener("input", pintarTabla);

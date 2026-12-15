@@ -1,11 +1,11 @@
 /* =========================================================
    buscador.js · Búsqueda de ingredientes y de país
-   - Autocompletado en tiempo real con la coincidencia resaltada
-   - Navegación con teclado (↑ ↓ Enter Esc)
+   - Autocompletado en tiempo real (componente reutilizable)
    - Lista de ingredientes en chips que se pueden quitar
+   - Selector de país
    ========================================================= */
 import { buscarIngredientes, PAISES } from "./diccionario.js";
-import { normalizar } from "./utils.js";
+import { crearAutocompletado } from "./autocompletado.js";
 
 export function iniciarBuscador({ alBuscarIngredientes, alBuscarPais }) {
   const formulario = document.getElementById("form-ingredientes");
@@ -18,73 +18,6 @@ export function iniciarBuscador({ alBuscarIngredientes, alBuscarPais }) {
   const selectPais = document.getElementById("pais");
 
   let seleccionados = []; // ingredientes añadidos
-  let sugerencias = []; // sugerencias visibles
-  let activa = -1; // índice de la sugerencia marcada
-
-  /* ---------- Sugerencias ---------- */
-  function cerrarSugerencias() {
-    sugerencias = [];
-    activa = -1;
-    lista.hidden = true;
-    lista.replaceChildren();
-    campo.setAttribute("aria-expanded", "false");
-    campo.removeAttribute("aria-activedescendant");
-  }
-
-  function crearOpcion(item, indice, consulta) {
-    const opcion = document.createElement("li");
-    opcion.id = `sugerencia-${indice}`;
-    opcion.className = "search__option";
-    opcion.setAttribute("role", "option");
-
-    // Resalta con <mark> la parte que coincide con lo escrito
-    // (si solo coincide el nombre en inglés, se muestra sin resaltar)
-    const inicio = normalizar(item.es).indexOf(consulta);
-    if (inicio >= 0) {
-      const resaltado = document.createElement("mark");
-      resaltado.textContent = item.es.slice(inicio, inicio + consulta.length);
-      opcion.append(
-        item.es.slice(0, inicio),
-        resaltado,
-        item.es.slice(inicio + consulta.length),
-      );
-    } else {
-      opcion.textContent = item.es;
-    }
-
-    // mousedown (y no click) para que el campo no pierda el foco antes de añadir
-    opcion.addEventListener("mousedown", (evento) => {
-      evento.preventDefault();
-      anadir(item);
-    });
-
-    return opcion;
-  }
-
-  function marcarActiva(indice) {
-    activa = indice;
-    [...lista.children].forEach((opcion, i) => {
-      opcion.setAttribute("aria-selected", String(i === indice));
-    });
-    campo.setAttribute("aria-activedescendant", `sugerencia-${indice}`);
-  }
-
-  function mostrarSugerencias() {
-    const consulta = normalizar(campo.value.trim());
-    sugerencias = buscarIngredientes(campo.value, seleccionados);
-
-    if (sugerencias.length === 0) {
-      cerrarSugerencias();
-      return;
-    }
-
-    lista.replaceChildren(
-      ...sugerencias.map((item, i) => crearOpcion(item, i, consulta)),
-    );
-    lista.hidden = false;
-    campo.setAttribute("aria-expanded", "true");
-    marcarActiva(0);
-  }
 
   /* ---------- Chips ---------- */
   function crearChip(item) {
@@ -115,7 +48,6 @@ export function iniciarBuscador({ alBuscarIngredientes, alBuscarPais }) {
     seleccionados.push(item);
     campo.value = "";
     campo.setCustomValidity("");
-    cerrarSugerencias();
     pintarChips();
     campo.focus();
   }
@@ -126,6 +58,28 @@ export function iniciarBuscador({ alBuscarIngredientes, alBuscarPais }) {
     campo.focus();
   }
 
+  /* ---------- Autocompletado ---------- */
+  crearAutocompletado({
+    campo,
+    lista,
+    obtenerSugerencias: (texto) => buscarIngredientes(texto, seleccionados),
+    alElegir: anadir,
+    // Aquí solo valen ingredientes de la lista: Enter elige la primera sugerencia
+    autoseleccionar: true,
+    alPulsarEnter: (evento) => {
+      // Enter nunca envía este formulario; si no hay sugerencias, avisa
+      evento.preventDefault();
+      if (campo.value.trim()) {
+        campo.setCustomValidity(
+          "Elige un ingrediente de la lista de sugerencias.",
+        );
+        campo.reportValidity();
+      }
+    },
+  });
+
+  campo.addEventListener("input", () => campo.setCustomValidity(""));
+
   /* ---------- Países ---------- */
   function rellenarPaises() {
     const opciones = PAISES.map(({ pais, es }) => new Option(es, pais));
@@ -133,43 +87,6 @@ export function iniciarBuscador({ alBuscarIngredientes, alBuscarPais }) {
   }
 
   /* ---------- Eventos ---------- */
-  campo.addEventListener("input", () => {
-    campo.setCustomValidity("");
-    mostrarSugerencias();
-  });
-
-  campo.addEventListener("keydown", (evento) => {
-    switch (evento.key) {
-      case "ArrowDown":
-        evento.preventDefault();
-        if (sugerencias.length) marcarActiva((activa + 1) % sugerencias.length);
-        else mostrarSugerencias();
-        break;
-      case "ArrowUp":
-        evento.preventDefault();
-        if (sugerencias.length)
-          marcarActiva((activa - 1 + sugerencias.length) % sugerencias.length);
-        break;
-      case "Enter":
-        // Enter añade el ingrediente en lugar de enviar el formulario
-        evento.preventDefault();
-        if (sugerencias.length) {
-          anadir(sugerencias[Math.max(activa, 0)]);
-        } else if (campo.value.trim()) {
-          campo.setCustomValidity(
-            "Elige un ingrediente de la lista de sugerencias.",
-          );
-          campo.reportValidity();
-        }
-        break;
-      case "Escape":
-        cerrarSugerencias();
-        break;
-    }
-  });
-
-  campo.addEventListener("blur", cerrarSugerencias);
-
   formulario.addEventListener("submit", (evento) => {
     evento.preventDefault();
     if (seleccionados.length) alBuscarIngredientes([...seleccionados]);

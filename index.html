@@ -19,6 +19,7 @@
     />
 
     <link rel="stylesheet" href="./css/styles.css" />
+    <!-- Los módulos ES se cargan diferidos por defecto (no bloquean el renderizado) -->
     <script type="module" src="./js/main.js"></script>
   </head>
 
@@ -226,17 +227,31 @@
           <form class="plan__form" id="form-plan">
             <div class="form-group">
               <label class="label" for="plan-elemento">Elemento</label>
-              <input
-                class="field"
-                type="text"
-                id="plan-elemento"
-                name="elemento"
-                placeholder="Ej.: Arroz 1 kg"
-                required
-                minlength="2"
-                maxlength="40"
-                aria-describedby="error-elemento"
-              />
+              <div class="autocomplete">
+                <input
+                  class="field"
+                  type="text"
+                  id="plan-elemento"
+                  name="elemento"
+                  placeholder="Ej.: Arroz 1 kg"
+                  required
+                  minlength="2"
+                  maxlength="40"
+                  autocomplete="off"
+                  role="combobox"
+                  aria-autocomplete="list"
+                  aria-expanded="false"
+                  aria-controls="sugerencias-plan"
+                  aria-describedby="error-elemento"
+                />
+                <ul
+                  class="search__list autocomplete__list"
+                  id="sugerencias-plan"
+                  role="listbox"
+                  aria-label="Sugerencias de ingredientes"
+                  hidden
+                ></ul>
+              </div>
               <p class="error" id="error-elemento" aria-live="polite"></p>
             </div>
 

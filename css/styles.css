@@ -613,6 +613,23 @@ select.field option {
   background: none;
 }
 
+/* Autocompletado del planificador: lista flotante bajo el campo */
+.autocomplete {
+  position: relative;
+}
+
+.autocomplete__list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  background-color: var(--color-superficie);
+  border: var(--borde) solid var(--color-control);
+  border-radius: 0 0 var(--radio-md) var(--radio-md);
+  box-shadow: var(--sombra-2);
+}
+
 /* Chips de ingredientes */
 .chips {
   display: flex;
