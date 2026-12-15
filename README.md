@@ -29,9 +29,10 @@ Está desarrollada con **HTML5, CSS3 y JavaScript Vanilla**, sin librerías ni f
 7. [Validación W3C](#validación-w3c)
 8. [Seguridad](#seguridad)
 9. [Ejecutar en local](#ejecutar-en-local)
-10. [Declaración Transparente de IA](#declaración-transparente-de-ia)
-11. [Licencia](#licencia)
-12. [Créditos](#créditos)
+10. [Limitaciones y próximas mejoras](#limitaciones-y-próximas-mejoras)
+11. [Declaración Transparente de IA](#declaración-transparente-de-ia)
+12. [Licencia](#licencia)
+13. [Créditos](#créditos)
  
 ---
  
@@ -263,6 +264,28 @@ Los scripts son módulos ES, así que la web debe abrirse desde un servidor loca
 
 1. Clona el repositorio: `git clone https://github.com/antoniodoble/koku.git`
 2. Ábrelo en VS Code y, con la extensión **Live Server**, elige **Open with Live Server** sobre `index.html`.
+
+---
+
+## Limitaciones y próximas mejoras
+
+### Idioma de las instrucciones de preparación
+
+La interfaz, los ingredientes, los países y las categorías están en español, pero las instrucciones de preparación se muestran en inglés, tal como las ofrece TheMealDB, y así se indica en la ventana de detalle.
+
+Se ha decidido mantenerlas en su idioma original por estos motivos:
+
+- **No se pueden traducir de antemano:** la API contiene miles de recetas que se consultan en tiempo real, a diferencia de los ingredientes y países, que forman una lista cerrada y se tradujeron una sola vez.
+- **Una traducción de calidad requiere un servidor:** los servicios profesionales (como DeepL o Google Cloud Translation) necesitan una clave privada que no puede incluirse en el código del navegador sin exponerla. Haría falta una función de servidor, algo que queda fuera del alcance de este proyecto, centrado en HTML, CSS y JavaScript del lado del cliente.
+- **Las alternativas gratuitas sin clave** tienen límites diarios de uso y una calidad de traducción que no garantiza una buena experiencia.
+
+### Próximas mejoras
+
+Una vez evaluado el proyecto, está previsto añadir soporte multiidioma (**español, inglés y alemán**):
+
+1. **Interfaz:** archivos de traducción por idioma y uso de las APIs nativas `Intl` para plurales y formatos.
+2. **Datos de referencia:** nombres de países con `Intl.DisplayNames` y traducción de los ingredientes al alemán.
+3. **Instrucciones de preparación:** traducción con DeepL mediante una función de servidor en Vercel que proteja la clave y guarde en caché las traducciones.
 
 ---
 
