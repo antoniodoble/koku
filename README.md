@@ -107,7 +107,7 @@ Durante el desarrollo, el diseño se adaptó a las necesidades reales de la apli
 
 [![Ver el vídeo demostrativo en YouTube](https://img.youtube.com/vi/stq-K3oMvJk/hqdefault.jpg)](https://youtu.be/stq-K3oMvJk)
 
-_Haz clic en la imagen para ver el vídeo (menos de 1 minuto)._
+_Haz clic en la imagen para ver el vídeo._
 
 ### Vista principal
 
