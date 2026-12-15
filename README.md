@@ -13,7 +13,8 @@ Diciembre 2026
  
 Está desarrollada con **HTML5, CSS3 y JavaScript Vanilla**, sin librerías ni frameworks, y consume la API pública de **TheMealDB**.
  
-🔗 **Demo:** https://koku-six.vercel.app \
+🌐 **Aplicación:** https://koku-six.vercel.app \
+🎬 **Vídeo demostrativo:** https://youtu.be/stq-K3oMvJk \
 📁 **Repositorio:** https://github.com/antoniodoble/koku
  
 ---
@@ -101,17 +102,23 @@ Durante el desarrollo, el diseño se adaptó a las necesidades reales de la apli
 ---
  
 ## Funcionamiento
- 
+
+### Vídeo demostrativo
+
+[![Ver el vídeo demostrativo en YouTube](https://img.youtube.com/vi/stq-K3oMvJk/hqdefault.jpg)](https://youtu.be/stq-K3oMvJk)
+
+_Haz clic en la imagen para ver el vídeo (menos de 1 minuto)._
+
 ### Vista principal
- 
+
 La cabecera contiene el logo, la navegación (con la sección activa marcada) y los controles de vista. Debajo están las dos formas de buscar: por ingredientes o por país.
- 
+
 ![Vista principal en escritorio](./assets/capturas/01_escritorio.png)
- 
+
 ### Versión móvil
- 
+
 En pantallas pequeñas el menú se pliega en un botón ☰ que despliega la navegación y los controles de vista.
- 
+
 <p align="center">
   <img src="./assets/capturas/02_movil.jpg" alt="Vista principal en móvil" width="320">
 </p>
